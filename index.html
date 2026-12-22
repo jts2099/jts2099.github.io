@@ -164,10 +164,32 @@
     }
     .swatch {
       width: clamp(18px,4vw,26px); height: clamp(18px,4vw,26px); border-radius: 50%;
-      cursor: default; transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.15); position: relative;
+      cursor: pointer; transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.15); position: relative; display: block;
+      -webkit-tap-highlight-color: transparent; text-decoration: none; outline: none;
     }
-    .swatch:hover { transform: scale(1.25) translateY(-3px); box-shadow: 0 4px 14px rgba(0,0,0,0.2); }
+    /* larger invisible tap area for fingers */
+    .swatch::before { content:''; position:absolute; inset:-9px; border-radius:50%; }
+    .swatch-label {
+      position: absolute; top: calc(100% + 9px); left: 50%; transform: translate(-50%, -3px);
+      font-family: 'Jost', sans-serif; font-weight: 300; font-size: 9.5px; letter-spacing: 0.24em;
+      text-transform: uppercase; color: var(--ink); white-space: nowrap; pointer-events: none;
+      opacity: 0; transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .swatch:focus-visible { box-shadow: 0 0 0 2px rgba(255,255,255,0.8), 0 0 0 3px var(--gold); }
+    .swatch:focus-visible .swatch-label { opacity: 0.75; transform: translate(-50%, 0); }
+    .swatch:active { transform: scale(0.92); }
+    @media (hover: hover) {
+      .swatch:hover { transform: scale(1.25) translateY(-3px); box-shadow: 0 4px 14px rgba(0,0,0,0.2); }
+      .swatch:hover .swatch-label { opacity: 0.75; transform: translate(-50%, 0); }
+    }
+    .swatch-hint {
+      display: none; margin-top: clamp(12px,2vh,16px); font-family: 'Jost', sans-serif; font-weight: 300;
+      font-size: 9.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ink);
+      opacity: 0; animation: fadeHint 1s ease 3s forwards;
+    }
+    @keyframes fadeHint { to { opacity: 0.5; } }
+    @media (hover: none) { .swatch-hint { display: block; } }
     .swatch::after { content:''; position:absolute; inset:2px; border-radius:50%; border:1px solid rgba(255,255,255,0.3); }
     .swatch-line { width: clamp(16px,3.5vw,24px); height:1px; background:var(--gold); opacity:0.4; }
     .s1{background:#9B8AAE;} .s2{background:#7ABBE0;}
@@ -1017,10 +1039,10 @@
 
     <div class="swatches">
       <div class="swatch-line"></div>
-      <div class="swatch s1"></div><div class="swatch s2"></div><div class="swatch s3"></div>
-      <div class="swatch s4"></div><div class="swatch s5"></div><div class="swatch s6"></div>
+      <nav class="swatch-nav" aria-label="Jump to section" style="display:contents"><a class="swatch s1" href="#bio" aria-label="The Artisan"><span class="swatch-label">Artisan</span></a><a class="swatch s2" href="#light" aria-label="An Eye for Light"><span class="swatch-label">Light</span></a><a class="swatch s3" href="#textile" aria-label="The Hand That Reads Hair"><span class="swatch-label">Craft</span></a><a class="swatch s4" href="#menu" aria-label="Colour Menu"><span class="swatch-label">Menu</span></a><a class="swatch s5" href="#aftercare" aria-label="Colour Aftercare"><span class="swatch-label">Aftercare</span></a><a class="swatch s6" href="#reserve" aria-label="Reserve an Appointment"><span class="swatch-label">Reserve</span></a></nav>
       <div class="swatch-line"></div>
     </div>
+    <div class="swatch-hint">Tap a colour to explore</div>
 
     <svg class="flourish-bottom" viewBox="0 0 420 55" fill="none">
       <line x1="210" y1="3" x2="210" y2="22" stroke="#9A9458" stroke-width="0.8" opacity="0.7"/>
@@ -1532,7 +1554,7 @@
       </div>
     </div>
 
-    <div class="aftercare-block">
+    <div class="aftercare-block" id="aftercare" style="scroll-margin-top:24px;">
       <div class="aftercare-title">Colour Aftercare · Protecting Your Investment</div>
       <div class="aftercare-grid">
         <div class="aftercare-item"><strong>Cool water only</strong>Hot water lifts the cuticle and fades pigment. Rinse with cool or lukewarm water to keep colour sealed and shining longer.</div>
